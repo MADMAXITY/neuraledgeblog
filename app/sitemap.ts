@@ -1,0 +1,16 @@
+import { MetadataRoute } from 'next'
+import { readAllPosts } from '@/lib/posts'
+import { siteUrl, absoluteUrl } from '@/lib/seo'
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const posts = readAllPosts()
+  const staticRoutes: MetadataRoute.Sitemap = [
+    { url: absoluteUrl('/'), lastModified: new Date() },
+    { url: absoluteUrl('/blog'), lastModified: new Date() },
+  ]
+  const postRoutes: MetadataRoute.Sitemap = posts.map((p) => ({
+    url: absoluteUrl(`/blog/${p.slug}`),
+    lastModified: new Date(p.date),
+  }))
+  return [...staticRoutes, ...postRoutes]
+} 

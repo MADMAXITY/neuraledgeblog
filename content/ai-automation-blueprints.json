@@ -1,0 +1,89 @@
+{
+  "slug": "ai-automation-blueprints",
+  "title": "AI Automation Blueprints: Shipping with Confidence",
+  "date": "2025-09-12",
+  "tags": ["ai-automation", "patterns", "production", "blueprints"],
+  "summary": "Field-tested patterns for automation systems: orchestration, guardrails, observability, and human-in-the-loop.",
+  "cover": "/images/posts/ai-automation-blueprints/cover.jpg",
+  "content": [
+    { "type": "heading", "level": 1, "text": "Why blueprints matter" },
+    {
+      "type": "paragraph",
+      "text": "Production automation requires more than a clever prompt. We standardize on modular services, **deterministic scaffolds**, and measure everything. This post outlines the pieces we ship repeatedly."
+    },
+    { "type": "divider" },
+
+    { "type": "heading", "level": 2, "text": "Orchestration" },
+    {
+      "type": "paragraph",
+      "text": "Use a workflow engine or a small orchestrator to coordinate tools. Each tool is idempotent, testable, and emits a trace id."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Isolate external calls behind adapters",
+        "Prefer small deterministic steps",
+        "Emit events for retries and DLQs"
+      ]
+    },
+
+    {
+      "type": "callout",
+      "calloutType": "tip",
+      "text": "Keep the planner dumb and the tools smart. Short-hops beat long chains."
+    },
+
+    { "type": "heading", "level": 2, "text": "Guardrails" },
+    {
+      "type": "paragraph",
+      "text": "Guardrails run before and after model calls: input validation, policy checks, and output parsing. A simple JSON schema prevents 80% of runtime surprises."
+    },
+    {
+      "type": "code",
+      "language": "ts",
+      "code": "type Extraction = {\n  id: string;\n  title: string;\n  confidence: number;\n};\n\nfunction isExtraction(x: unknown): x is Extraction {\n  if (!x || typeof x !== 'object') return false;\n  const o = x as any;\n  return typeof o.id === 'string' && typeof o.title === 'string' && typeof o.confidence === 'number';\n}"
+    },
+
+    { "type": "heading", "level": 2, "text": "Observability" },
+    {
+      "type": "paragraph",
+      "text": "Trace every request. Log prompts and responses (redacted), tool spans, and latency. Add a sampling profiler for long-running chains."
+    },
+    {
+      "type": "quote",
+      "text": "If you can’t see it, you can’t ship it.",
+      "cite": "Ops mantra"
+    },
+
+    {
+      "type": "image",
+      "src": "/images/posts/ai-automation-blueprints/diagram.png",
+      "alt": "Automation diagram",
+      "caption": "A simple event-driven orchestrator."
+    },
+
+    { "type": "heading", "level": 2, "text": "Human-in-the-loop" },
+    {
+      "type": "paragraph",
+      "text": "Route low-confidence tasks to review queues. Log reviewer actions for future supervised fine-tuning."
+    },
+
+    { "type": "heading", "level": 3, "text": "Takeaways" },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Ship the same bones: orchestrator, guardrails, traces",
+        "Prefer simple tools and short contexts",
+        "Fail loudly; recover automatically"
+      ]
+    },
+
+    {
+      "type": "callout",
+      "calloutType": "note",
+      "text": "We’ll release a template repo matching these patterns."
+    }
+  ]
+}

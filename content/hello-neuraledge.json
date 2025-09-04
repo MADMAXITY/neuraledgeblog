@@ -1,0 +1,17 @@
+{
+  "slug": "hello-neuraledge",
+  "title": "Welcome to the NeuralEdge Blog",
+  "date": "2025-09-05",
+  "tags": ["neuraledge", "blog", "ai-automation"],
+  "summary": "Short summary here…",
+  "cover": "/images/posts/hello-neuraledge/cover.jpg",
+  "content": [
+    { "type": "heading", "level": 1, "text": "Heading text" },
+    {
+      "type": "paragraph",
+      "text": "Supports **bold**, _italic_, links, and simple lists."
+    },
+    { "type": "divider" },
+    { "type": "callout", "calloutType": "tip", "text": "Helpful tip…" }
+  ]
+}

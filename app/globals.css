@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #0B0B11;
+  --surface: #151520;
+  --text-primary: #E5E7EB;
+  --text-secondary: #A1A1AA;
+  --accent-cyan: #22D3EE;
+}
+
+/* Light theme overrides (subtle, not pure white) */
+:root.light {
+  --background: #F3F5F7; /* soft gray */
+  --surface: #E9ECF1;    /* light panel */
+  --text-primary: #0B0B11;
+  --text-secondary: #3F3F46;
+  --accent-cyan: #0EA5B7;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--text-primary);
+}
+
+/* Selection */
+::selection {
+  background: rgba(127, 29, 255, 0.4);
+}
+
+/* Glass panel utility */
+.glass {
+  background: color-mix(in oklab, var(--surface) 60%, transparent);
+  backdrop-filter: saturate(140%) blur(8px);
+}
+
+/* Gradient text */
+.gradient-text {
+  background-image: linear-gradient(135deg, #7F1DFF 0%, #FF0080 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Prose overrides */
+.prose {
+  @apply prose-invert prose-headings:font-heading prose-p:font-body prose-code:font-mono; 
+}
+
+/***** Scrollbar (WebKit) *****/
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-thumb {
+  background: #222235;
+  border-radius: 999px;
+}
+*::-webkit-scrollbar-track {
+  background: #0B0B11;
+} 

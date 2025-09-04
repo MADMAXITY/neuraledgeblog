@@ -1,0 +1,85 @@
+{
+  "slug": "ops-ai-runbooks",
+  "title": "Ops AI Runbooks: From Pager to Pattern",
+  "date": "2025-09-10",
+  "tags": ["operations", "runbooks", "ai-automation"],
+  "summary": "Turn noisy incidents into resilient, measurable workflows with AI-assisted runbooks.",
+  "cover": "/images/posts/ops-ai-runbooks/cover.jpg",
+  "content": [
+    { "type": "heading", "level": 1, "text": "Problem" },
+    {
+      "type": "paragraph",
+      "text": "Incidents are noisy. Triage is slow. Institutional knowledge lives in scattered docs. We encode expertise into **executables**: versioned runbooks with safe automation hooks."
+    },
+    {
+      "type": "featuresGrid",
+      "items": [
+        {
+          "icon": "bolt",
+          "title": "Fast Triage",
+          "text": "Automate evidence gathering: logs, traces, metrics, and last 10 deploys."
+        },
+        {
+          "icon": "insights",
+          "title": "Root Cause Hints",
+          "text": "Surface correlated anomalies and suspect commits."
+        },
+        {
+          "icon": "shield",
+          "title": "Safe Actions",
+          "text": "Pre-approved remediations with dry-run and rollback."
+        },
+        {
+          "icon": "clock",
+          "title": "SLO-Aware",
+          "text": "Nudges based on burn rate and user impact, not guesswork."
+        }
+      ]
+    },
+
+    { "type": "heading", "level": 2, "text": "Results" },
+    {
+      "type": "statsList",
+      "items": [
+        { "value": "-42%", "text": "Mean time to acknowledge (MTTA)." },
+        { "value": "-37%", "text": "Mean time to resolve (MTTR)." },
+        { "value": "+18%", "text": "Change success rate." }
+      ],
+      "caption": "Benchmarks across 6 teams over 90 days."
+    },
+
+    {
+      "type": "iconBar",
+      "items": [
+        {
+          "icon": "check",
+          "title": "Git-linked",
+          "text": "Runbooks live near services. PRs == process updates."
+        },
+        {
+          "icon": "growth",
+          "title": "Evolves",
+          "text": "Feedback loops promote steps that work."
+        },
+        {
+          "icon": "shield",
+          "title": "Auditable",
+          "text": "Every action is signed and replayable."
+        },
+        {
+          "icon": "rocket",
+          "title": "Rollouts",
+          "text": "Safely ship fixes with canaries."
+        }
+      ]
+    },
+
+    { "type": "divider" },
+    { "type": "heading", "level": 2, "text": "Starter JSON" },
+    {
+      "type": "code",
+      "language": "json",
+      "code": "{\n  \"type\": \"featuresGrid\",\n  \"items\": [{ \"icon\": \"bolt\", \"title\": \"Fast Triage\", \"text\": \"...\" }]\n}"
+    }
+  ]
+}
