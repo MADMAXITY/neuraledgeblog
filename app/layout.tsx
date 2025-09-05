@@ -7,6 +7,7 @@ import { ThemeProvider } from 'next-themes'
 import GitHubIcon from '@mui/icons-material/GitHub'
 import LinkedInIcon from '@mui/icons-material/LinkedIn'
 import XIcon from '@mui/icons-material/X'
+import LanguageIcon from '@mui/icons-material/Language'
 import ThemeToggle from '@/components/ThemeToggle'
 import { absoluteUrl, siteUrl, websiteJsonLd } from '@/lib/seo'
 import NewsletterForm from '@/components/newsletter/NewsletterForm'
@@ -103,8 +104,8 @@ function Footer() {
           <div className="mt-4 max-w-md"><NewsletterForm /></div>
         </div>
         <div className="flex md:justify-end items-center gap-4 text-textSecondary">
-          <a aria-label="NeuralEdge" className="hover:text-textPrimary" href="https://neuraledge.live" target="_blank" rel="noopener noreferrer">neuraledge.live</a>
-          <a aria-label="X" className="hover:text-textPrimary" href="#"><XIcon fontSize="small" /></a>
+          <a aria-label="Main site" className="hover:text-textPrimary" href="https://neuraledge.live" target="_blank" rel="noopener noreferrer"><LanguageIcon fontSize="small" /></a>
+          <a aria-label="X" className="hover:text-textPrimary" href="https://x.com/neuraledgelab" target="_blank" rel="noopener noreferrer"><XIcon fontSize="small" /></a>
           <a aria-label="GitHub" className="hover:text-textPrimary" href="#"><GitHubIcon fontSize="small" /></a>
           <a aria-label="LinkedIn" className="hover:text-textPrimary" href="#"><LinkedInIcon fontSize="small" /></a>
         </div>

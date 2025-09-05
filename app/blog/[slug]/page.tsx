@@ -7,6 +7,7 @@ import ProgressBar from '@/components/ProgressBar'
 import ShareBar from '@/components/ShareBar'
 import type { Metadata } from 'next'
 import { absoluteUrl, articleJsonLd } from '@/lib/seo'
+import Toc from '@/components/Toc'
 
 export function generateStaticParams() {
   return readAllPosts().map((p) => ({ slug: p.slug }))
@@ -55,6 +56,10 @@ export default function PostPage({ params }: { params: { slug: string } }) {
     ],
   }
 
+  const tocItems = post.content
+    .filter((n) => n.type === 'heading')
+    .map((n) => ({ id: slugify((n as any).text), text: (n as any).text, level: (n as any).level }))
+
   return (
     <div>
       <script
@@ -70,21 +75,24 @@ export default function PostPage({ params }: { params: { slug: string } }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
       <ProgressBar />
       <ShareBar />
-      <article className="mx-auto max-w-3xl px-6 py-10">
-        {post.cover && (
-          <div className="relative mb-6 h-64 w-full overflow-hidden rounded-3xl ring-1 ring-white/10">
-            <Image src={post.cover} alt="" fill className="object-cover" />
+      <div className="mx-auto max-w-7xl px-6 py-10 grid grid-cols-1 lg:grid-cols-[260px_minmax(0,1fr)] gap-10">
+        <Toc items={tocItems as any} />
+        <article className="mx-auto max-w-3xl">
+          {post.cover && (
+            <div className="relative mb-6 w-full aspect-video overflow-hidden rounded-3xl ring-1 ring-white/10 bg-white/5">
+              <Image src={post.cover} alt="" fill className="object-contain" sizes="(min-width:1024px) 768px, 100vw" />
+            </div>
+          )}
+          <div className="text-xs text-textSecondary">
+            <span>{new Date(post.date).toLocaleDateString()}</span>
+            {post.readingTimeMinutes ? <span className="ml-2">· {post.readingTimeMinutes} min read</span> : null}
           </div>
-        )}
-        <div className="text-xs text-textSecondary">
-          <span>{new Date(post.date).toLocaleDateString()}</span>
-          {post.readingTimeMinutes ? <span className="ml-2">· {post.readingTimeMinutes} min read</span> : null}
-        </div>
-        <h1 className="mt-2 font-heading text-3xl text-textPrimary">{post.title}</h1>
-        <div className="mt-6">
-          <JsonRenderer content={post.content} />
-        </div>
-      </article>
+          <h1 className="mt-2 font-heading text-3xl text-textPrimary">{post.title}</h1>
+          <div className="mt-6">
+            <JsonRenderer content={post.content} />
+          </div>
+        </article>
+      </div>
 
       <nav className="mx-auto max-w-3xl px-6 pb-16">
         <div className="flex justify-between gap-4">
@@ -104,4 +112,12 @@ export default function PostPage({ params }: { params: { slug: string } }) {
       </nav>
     </div>
   )
+}
+
+function slugify(text: string) {
+  return text
+    .toLowerCase()
+    .replace(/[^a-z0-9\s-]/g, '')
+    .trim()
+    .replace(/\s+/g, '-')
 } 

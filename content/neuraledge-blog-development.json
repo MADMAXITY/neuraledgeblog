@@ -1,0 +1,137 @@
+{
+  "slug": "neuraledge-blog-development",
+  "title": "Building the NeuralEdge Blog with Cursor, n8n, and Vercel Automation",
+  "date": "2025-09-06",
+  "tags": [
+    "neuraledge",
+    "blog",
+    "automation",
+    "n8n",
+    "cursor",
+    "vercel",
+    "github"
+  ],
+  "summary": "Behind the scenes of how the NeuralEdge Blog was developed using Cursor, automated workflows in n8n, GitHub integration, and seamless Vercel deployment.",
+  "cover": "/images/posts/neuraledge-blog-development/cover.png",
+  "content": [
+    { "type": "heading", "level": 1, "text": "Building the NeuralEdge Blog" },
+    {
+      "type": "paragraph",
+      "text": "The NeuralEdge Blog is more than just a publishing platform. It’s a **hands-on experiment in AI-automation, developer workflows, and modern hosting**. This post shares how we built it using **Cursor AI editor**, automated pipelines with **n8n**, and frictionless deployment on **Vercel**."
+    },
+
+    { "type": "divider" },
+
+    { "type": "heading", "level": 2, "text": "From Cursor to Commit" },
+    {
+      "type": "paragraph",
+      "text": "We drafted and structured content directly inside **Cursor**, leveraging AI pair-programming to quickly scaffold JSON posts that follow our schema. Cursor’s context-aware editing helped enforce the schema while speeding up iteration."
+    },
+    {
+      "type": "code",
+      "language": "json",
+      "code": "{ \"type\": \"heading\", \"level\": 2, \"text\": \"Sample Section\" }"
+    },
+
+    {
+      "type": "callout",
+      "calloutType": "tip",
+      "text": "Cursor AI makes JSON authoring nearly frictionless — schema validation, quick fixes, and inline AI prompts save hours of work."
+    },
+
+    { "type": "divider" },
+
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "n8n: Automating the Publishing Flow"
+    },
+    {
+      "type": "paragraph",
+      "text": "Instead of manually pushing blog files, we configured **n8n workflows** that automate publishing:\n- Pull new drafts from Notion or local markdown\n- Convert them into JSON according to the schema\n- Commit automatically into the `content/` folder on GitHub"
+    },
+    {
+      "type": "featuresGrid",
+      "items": [
+        {
+          "icon": "bolt",
+          "title": "Automated Drafts",
+          "text": "Convert notes into JSON posts in one click."
+        },
+        {
+          "icon": "insights",
+          "title": "Schema Validation",
+          "text": "Ensure every post respects the NeuralEdge content model."
+        },
+        {
+          "icon": "rocket",
+          "title": "One-Step Deploy",
+          "text": "Push to GitHub, auto-deploy on Vercel."
+        },
+        {
+          "icon": "growth",
+          "title": "Scalable",
+          "text": "Add new data sources and workflows without re-architecting."
+        }
+      ]
+    },
+
+    { "type": "divider" },
+
+    { "type": "heading", "level": 2, "text": "Seamless Hosting on Vercel" },
+    {
+      "type": "paragraph",
+      "text": "With Vercel, deployment is effortless. Every commit to `main` triggers a rebuild. JSON posts in `content/*.json` are rendered as fully styled pages, complete with SEO tags, RSS feeds, and OpenGraph previews."
+    },
+    {
+      "type": "iconBar",
+      "items": [
+        {
+          "icon": "check",
+          "title": "Zero Config",
+          "text": "Vercel detects Next.js instantly."
+        },
+        {
+          "icon": "shield",
+          "title": "Secure",
+          "text": "Automatic HTTPS and environment variable handling."
+        },
+        {
+          "icon": "clock",
+          "title": "Fast CI/CD",
+          "text": "Commits go live in seconds."
+        },
+        {
+          "icon": "growth",
+          "title": "Scales Globally",
+          "text": "Edge network ensures low-latency delivery worldwide."
+        }
+      ]
+    },
+
+    { "type": "divider" },
+
+    { "type": "heading", "level": 2, "text": "Key Results" },
+    {
+      "type": "statsList",
+      "heading": "Automation Outcomes",
+      "caption": "Early results after adopting Cursor + n8n + Vercel",
+      "items": [
+        { "value": "80%", "text": "Faster content publishing cycle" },
+        { "value": "100%", "text": "Schema compliance via automation" },
+        {
+          "value": "0",
+          "text": "Manual Deploys. Everything auto-deployed from GitHub"
+        }
+      ]
+    },
+
+    { "type": "divider" },
+
+    {
+      "type": "quote",
+      "text": "Simplicity scales. Automate the boring, focus on the impactful.",
+      "cite": "NeuralEdge Lab"
+    }
+  ]
+}

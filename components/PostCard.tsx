@@ -27,8 +27,8 @@ export default function PostCard(props: PostCardProps) {
       >
         <div className="pointer-events-none absolute inset-0 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity" style={{ background: 'linear-gradient(120deg, rgba(127,29,255,0.15), rgba(255,0,128,0.12))', maskImage: 'radial-gradient(60% 60% at 30% 0%, #000 60%, transparent 100%)' }} />
         {cover ? (
-          <div className="relative h-44 w-full">
-            <Image src={cover} alt="" fill className="object-cover" />
+          <div className="relative w-full aspect-video bg-white/5">
+            <Image src={cover} alt="" fill className="object-contain" sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" />
           </div>
         ) : (
           <div className="h-2 bg-gradient-to-r from-[#7F1DFF] to-[#FF0080]" />
