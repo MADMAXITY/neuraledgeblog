@@ -9,8 +9,8 @@ export const metadata: Metadata = {
   alternates: { canonical: absoluteUrl('/blog') },
 }
 
-export default function BlogIndexPage() {
-  const posts = readAllPosts()
+export default async function BlogIndexPage() {
+  const posts = await readAllPosts()
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(blogJsonLd()) }} />

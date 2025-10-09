@@ -1,9 +1,9 @@
 import { MetadataRoute } from 'next'
 import { readAllPosts } from '@/lib/posts'
-import { siteUrl, absoluteUrl } from '@/lib/seo'
+import { absoluteUrl } from '@/lib/seo'
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const posts = readAllPosts()
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const posts = await readAllPosts()
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: absoluteUrl('/'), lastModified: new Date() },
     { url: absoluteUrl('/blog'), lastModified: new Date() },

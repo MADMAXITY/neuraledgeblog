@@ -1,6 +1,6 @@
-# NeuralEdge Lab — Blog
+﻿# NeuralEdge Lab â€” Blog
 
-Premium, modern blog for NeuralEdge Lab (AI‑automation & research studio). Built with Next.js 14 App Router, TailwindCSS, Framer Motion, and JSON‑based posts.
+Premium, modern blog for NeuralEdge Lab (AIâ€‘automation & research studio). Built with Next.js 14 App Router, TailwindCSS, Framer Motion, and JSONâ€‘based posts.
 
 ## Tech Stack
 - Next.js 14 (App Router)
@@ -27,6 +27,12 @@ NEXT_PUBLIC_SITE_URL=https://neuraledge.example.com
 RESEND_API_KEY=sk_xxx
 RESEND_TO_EMAIL=agent@neuraledge.com
 RESEND_FROM_EMAIL=onboarding@resend.dev
+
+# supabase (blog content + media)
+SUPABASE_URL=https://your-project.supabase.co
+SUPABASE_SERVICE_ROLE_KEY=service_role_key
+SUPABASE_ANON_KEY=anon_key
+SUPABASE_BUCKET=blog-images
 ```
 
 3) Run dev server
@@ -52,6 +58,7 @@ components/          # UI components (cards, renderer, etc.)
 content/             # JSON posts (*.json)
 lib/                 # posts + SEO helpers
 public/              # static assets (logo, favicon, images)
+scripts/             # maintenance scripts (Supabase migration)
 docs/content-schema.md  # JSON content model reference
 ```
 
@@ -63,20 +70,20 @@ Posts live in `content/*.json`.
   "title": "Welcome to the NeuralEdge Blog",
   "date": "2025-09-05",
   "tags": ["neuraledge", "blog", "ai-automation"],
-  "summary": "Short summary here…",
+  "summary": "Short summary hereâ€¦",
   "cover": "/images/posts/hello-neuraledge/cover.jpg",
   "content": [
     { "type": "heading", "level": 1, "text": "Heading text" },
     { "type": "paragraph", "text": "Supports **bold**, _italic_, and links." },
     { "type": "divider" },
-    { "type": "callout", "calloutType": "tip", "text": "Helpful tip…" }
+    { "type": "callout", "calloutType": "tip", "text": "Helpful tipâ€¦" }
   ]
 }
 ```
 - Full schema, examples, and supported sections are documented in `docs/content-schema.md`.
 
 ### Supported Sections
-- heading (h1–h3), paragraph (markdown), divider, callout (tip|note|warn|info)
+- heading (h1â€“h3), paragraph (markdown), divider, callout (tip|note|warn|info)
 - image (caption), code, quote, list (ordered/unordered)
 - featuresGrid (icon+title+text), iconBar (icon+title+text), statsList (value+text)
 - Icon names come from Material Icons; mapping in `components/Icon.tsx` (e.g., `bolt`, `check`, `shield`, `clock`, `growth`, `insights`, `rocket`).
@@ -86,7 +93,7 @@ Posts live in `content/*.json`.
 - Sitemap: `app/sitemap.ts`
 - Robots: `app/robots.ts`
 - RSS: `app/feed.xml/route.ts`
-- JSON‑LD: website (global), blog index, article (post), breadcrumbs (post)
+- JSONâ€‘LD: website (global), blog index, article (post), breadcrumbs (post)
 
 ## Emails
 - Contact form: `POST /api/contact` (Resend)
@@ -99,16 +106,29 @@ Posts live in `content/*.json`.
 - Subtle gradient accents in header and cards
 - Responsive grids (1/2/3 cols), accessible colors, focus states
 
+
+## Supabase Setup
+1. Run the SQL in `docs/supabase-setup.sql` inside the Supabase SQL editor to create tables and policies.
+2. The script also creates a public `blog-images` bucket; if it already exists you can ignore the notice.
+3. Execute `npm run migrate:supabase` locally to upload JSON posts and images to Supabase.
+
 ## Commands
-- `npm run dev` — start dev server
-- `npm run build` — production build
-- `npm start` — start production server
-- `npm run lint` — lint
+- `npm run dev` �?"" start dev server
+- `npm run build` �?"" production build
+- `npm start` �?"" start production server
+- `npm run lint` �?"" lint
+- `npm run migrate:supabase` �?"" push local posts and images into Supabase
 
 ## Deployment
-- Any Next.js‑compatible host (Vercel recommended)
+- Any Next.jsâ€‘compatible host (Vercel recommended)
 - Set environment variables on the host (see above)
 - Ensure `public/favicon.png` is present
 
 ## License
-Proprietary — © NeuralEdge Lab. All rights reserved. 
+Proprietary â€” Â© NeuralEdge Lab. All rights reserved. 
+
+
+
+
+
+

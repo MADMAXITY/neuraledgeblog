@@ -1,54 +1,55 @@
-'use client'
+﻿"use client"
 import Link from 'next/link'
 import Image from 'next/image'
-import { motion } from 'framer-motion'
-import { TagPill } from './TagPill'
 
 export type PostCardProps = {
-  slug: string
-  title: string
-  date: string
-  tags: string[]
-  summary: string
-  cover?: string
-  readingTimeMinutes?: number
+    slug: string
+    title: string
+    date: string
+    tags: string[]
+    summary: string
+    cover?: string
+    readingTimeMinutes?: number
 }
 
 export default function PostCard(props: PostCardProps) {
-  const { slug, title, date, tags, summary, cover, readingTimeMinutes } = props
-  return (
-    <Link href={`/blog/${slug}`} prefetch className="group h-full">
-      <motion.article
-        initial={{ opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4, ease: 'easeOut' }}
-        whileHover={{ scale: 1.03 }}
-        className="relative flex h-full flex-col overflow-hidden rounded-3xl ring-1 ring-white/10 bg-surface/60 backdrop-blur shadow-soft transition"
-      >
-        <div className="pointer-events-none absolute inset-0 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity" style={{ background: 'linear-gradient(120deg, rgba(127,29,255,0.15), rgba(255,0,128,0.12))', maskImage: 'radial-gradient(60% 60% at 30% 0%, #000 60%, transparent 100%)' }} />
-        {cover ? (
-          <div className="relative w-full aspect-video bg-white/5">
-            <Image src={cover} alt="" fill className="object-contain" sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" />
-          </div>
-        ) : (
-          <div className="h-2 bg-gradient-to-r from-[#7F1DFF] to-[#FF0080]" />
-        )}
-        <div className="flex flex-1 flex-col p-5">
-          <div className="flex items-center justify-between text-xs text-textSecondary">
-            <span>{new Date(date).toLocaleDateString()}</span>
-            {readingTimeMinutes ? <span>{readingTimeMinutes} min read</span> : null}
-          </div>
-          <h3 className="mt-2 font-heading text-lg text-textPrimary group-hover:gradient-text transition line-clamp-2">
-            {title}
-          </h3>
-          <p className="mt-2 text-sm text-textSecondary line-clamp-3">{summary}</p>
-          <div className="mt-auto pt-4 flex flex-wrap gap-2">
-            {tags.map((t) => (
-              <TagPill key={t} tag={t} href={`/blog?tag=${encodeURIComponent(t)}`} />
-            ))}
-          </div>
-        </div>
-      </motion.article>
-    </Link>
-  )
-} 
+    const { slug, title, date, tags, cover } = props
+    const primaryTag = tags?.[0]
+    const formattedDate = new Date(date).toLocaleDateString('en-US', {
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric',
+    })
+
+    return (
+        <Link href={`/blog/${slug}`} prefetch className="group block h-full">
+            <article className="flex h-full flex-col">
+                <div className="relative aspect-square w-full overflow-hidden rounded-lg bg-white/5 transition duration-300 group-hover:bg-white/10">
+                    {cover ? (
+                        <Image
+                            src={cover}
+                            alt=""
+                            fill
+                            className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                            sizes="(min-width:1600px) 18vw, (min-width:1280px) 21vw, (min-width:1024px) 26vw, (min-width:640px) 42vw, 90vw"
+                        />
+                    ) : (
+                        <div className="absolute inset-0 bg-gradient-to-br from-[#1F1F2E] to-[#14141E]" />
+                    )}
+                </div>
+                <h3 className="mt-2 font-heading text-base leading-tight text-white transition-colors duration-200 group-hover:text-white/80">
+                    {title}
+                </h3>
+                <div className="mt-2 flex items-center gap-3 text-sm font-semibold font-body">
+                    {primaryTag ? (
+                        <>
+                            <span className="text-white">{primaryTag}</span>
+                            <span className="h-1 w-1 rounded-full bg-white/30" />
+                        </>
+                    ) : null}
+                    <time className="text-white/55">{formattedDate}</time>
+                </div>
+            </article>
+        </Link>
+    )
+}

@@ -1,81 +1,93 @@
 "use client"
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import PostCard from '@/components/PostCard'
-import type { Post } from '@/lib/posts'
+import type { Post } from '@/lib/types'
 
 export default function BlogIndexClient({ posts }: { posts: Post[] }) {
-  const allTags = useMemo(() => Array.from(new Set(posts.flatMap((p) => p.tags))).sort(), [posts])
-  const [query, setQuery] = useState('')
-  const [activeTag, setActiveTag] = useState<string | null>(null)
-  const [count, setCount] = useState(9)
+    const allTags = useMemo(() => Array.from(new Set(posts.flatMap((p) => p.tags))).sort(), [posts])
+    const [activeTag, setActiveTag] = useState<string | null>(null)
+    const [count, setCount] = useState(12)
 
-  const filtered = useMemo(() => {
-    return posts.filter((p) => {
-      const okTag = activeTag ? p.tags.includes(activeTag) : true
-      const okQuery = query
-        ? (p.title + ' ' + p.summary + ' ' + p.tags.join(' '))
-            .toLowerCase()
-            .includes(query.toLowerCase())
-        : true
-      return okTag && okQuery
-    })
-  }, [posts, query, activeTag])
+    const navRef = useRef<HTMLDivElement | null>(null)
 
-  const visible = filtered.slice(0, count)
+    useEffect(() => {
+        const el = navRef.current
+        if (!el) return
 
-  return (
-    <div className="mx-auto max-w-7xl px-6 py-12">
-      <h1 className="font-heading text-3xl">Blog</h1>
-      <div className="mt-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-        <input
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search posts…"
-          className="w-full md:w-80 rounded-2xl bg-white/5 px-4 py-2 text-sm ring-1 ring-white/10 focus:outline-none focus:ring-2 focus:ring-accentCyan/50"
-        />
-        <div className="flex flex-wrap gap-2">
-          <button
-            onClick={() => setActiveTag(null)}
-            className={`rounded-2xl px-3 py-1 text-xs ring-1 transition ${
-              activeTag === null
-                ? 'bg-white/10 text-textPrimary ring-white/20'
-                : 'bg-white/5 text-textSecondary ring-white/10 hover:ring-white/20'
-            }`}
-          >
-            All
-          </button>
-          {allTags.map((t) => (
-            <button
-              key={t}
-              onClick={() => setActiveTag(t === activeTag ? null : t)}
-              className={`rounded-2xl px-3 py-1 text-xs ring-1 transition ${
-                activeTag === t
-                  ? 'bg-white/10 text-textPrimary ring-white/20'
-                  : 'bg-white/5 text-textSecondary ring-white/10 hover:ring-white/20'
-              }`}
-            >
-              #{t}
-            </button>
-          ))}
+        const handleWheel = (event: WheelEvent) => {
+            event.preventDefault()
+            event.stopPropagation()
+            el.scrollTop += event.deltaY
+        }
+
+        el.addEventListener('wheel', handleWheel, { passive: false })
+        return () => el.removeEventListener('wheel', handleWheel)
+    }, [])
+
+    const filtered = useMemo(() => {
+        return posts.filter((p) => {
+            const matchesTag = activeTag ? p.tags.includes(activeTag) : true
+            return matchesTag
+        })
+    }, [posts, activeTag])
+
+    const visible = filtered.slice(0, count)
+
+    return (
+        <div className="w-full px-4 pb-20 pt-12 sm:px-6 xl:px-8">
+            <div className="flex w-full flex-col gap-12 lg:flex-row lg:items-start lg:gap-8">
+                <aside className="lg:w-[200px] lg:pl-0 -ml-2 lg:mt-6">
+                    <div className="sticky top-28 w-[200px] max-h-[calc(100vh-8rem)] flex flex-col">
+                        <div className="hidden lg:block mb-6 h-10"></div>
+                        <nav
+                            ref={navRef}
+                            className="max-h-[28rem] overflow-y-auto thin-scrollbar space-y-1 text-sm font-medium font-inter text-white"
+                        >
+                            <FilterItem label="All" active={activeTag === null} onClick={() => setActiveTag(null)} />
+                            {allTags.map((tag) => (
+                                <FilterItem
+                                    key={tag}
+                                    label={tag}
+                                    active={activeTag === tag}
+                                    onClick={() => setActiveTag(activeTag === tag ? null : tag)}
+                                />
+                            ))}
+                        </nav>
+                    </div>
+                </aside>
+
+                <section className="flex-1 -ml-4">
+                    <div className="mb-8">
+                        <h1 className="text-5xl font-semibold text-white">Blogs</h1>
+                    </div>
+                    <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 xl:grid-cols-4">
+                        {visible.map((post) => (
+                            <PostCard key={post.slug} {...post} />
+                        ))}
+                    </div>
+
+                    {visible.length < filtered.length && (
+                        <div className="mt-14 flex justify-center lg:justify-start">
+                            <button
+                                onClick={() => setCount((c) => c + 8)}
+                                className="rounded-full bg-white/5 px-7 py-2.5 text-sm font-semibold text-white/80 transition hover:bg-white/10"
+                            >
+                                Load more
+                            </button>
+                        </div>
+                    )}
+                </section>
+            </div>
         </div>
-      </div>
+    )
+}
 
-      <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {visible.map((p) => (
-          <PostCard key={p.slug} {...p} />
-        ))}
-      </div>
-
-      {visible.length < filtered.length && (
-        <div className="mt-10 flex justify-center">
-          <button
-            onClick={() => setCount((c) => c + 9)}
-            className="rounded-2xl bg-white/5 px-4 py-2 text-sm text-textPrimary ring-1 ring-white/10 hover:bg-white/10 hover:ring-white/20"
-          >
-            Load more
-          </button>
-        </div>
-      )}
-    </div>
-  )
-} 
+function FilterItem({ label, active, onClick }: { label: string; active: boolean; onClick: () => void }) {
+    const base = 'block px-3 py-2 text-left transition-colors duration-200'
+    const state = active ? ' text-white' : ' text-white/60 hover:text-white'
+    return (
+        <button onClick={onClick} className={base + state}>
+            {label}
+        </button>
+    )
+}

@@ -2,7 +2,7 @@ import { readAllPosts } from '@/lib/posts'
 import { siteUrl } from '@/lib/seo'
 
 export async function GET() {
-  const posts = readAllPosts()
+  const posts = await readAllPosts()
   const items = posts
     .map(
       (p) => `

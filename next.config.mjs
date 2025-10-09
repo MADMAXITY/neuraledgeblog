@@ -4,7 +4,13 @@ const nextConfig = {
     optimizePackageImports: ['@mui/material', '@mui/icons-material']
   },
   images: {
-    remotePatterns: [],
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'vojwoyttsqgjdetwldsd.supabase.co',
+        pathname: '/storage/v1/object/public/blog-images/**',
+      },
+    ],
   },
 }
 
