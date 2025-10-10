@@ -1118,6 +1118,14 @@ export type IconName = keyof typeof iconMap
 
 export default function Icon({ name, ...rest }: { name?: string } & Record<string, any>) {
     const Key = (name || '').toLowerCase()
-    const Comp = iconMap[Key as IconName] || customIcons[Key as keyof typeof customIcons] || iconMap.check
+    const Comp =
+        iconMap[Key as IconName] ??
+        (customIcons as Partial<Record<string, (props: SvgIconProps) => JSX.Element>>)[Key] ??
+        null
+
+    if (!Comp) {
+        return <span {...rest} />
+    }
+
     return <Comp {...rest} />
-} 
+}

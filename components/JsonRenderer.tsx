@@ -409,6 +409,31 @@ export default function JsonRenderer({ content, interlinkedPosts = {} }: JsonRen
                             </div>
                         )
                     }
+                    case 'button': {
+                        return (
+                            <div key={idx} className="my-12 text-center">
+                                <a
+                                    href={node.link ?? '#'}
+                                    className="inline-flex items-center justify-center rounded-full bg-primaryGradient px-8 py-3 text-sm font-semibold text-white transition-colors duration-300 hover:opacity-90"
+                                >
+                                    {node.text}
+                                </a>
+                            </div>
+                        )
+                    }
+                    case 'interlink': {
+                        const linked = interlinkedPosts[node.slug]
+                        return (
+                            <div key={idx} className="my-10 rounded-3xl border border-white/10 bg-white/5 p-6">
+                                <p className="text-textSecondary">{node.text}</p>
+                                {linked ? (
+                                    <a href={`/blog/${linked.slug}`} className="mt-4 inline-flex items-center text-sm font-semibold text-cyan-400 hover:text-cyan-300">
+                                        Continue reading &rarr;
+                                    </a>
+                                ) : null}
+                            </div>
+                        )
+                    }
                     case 'faq': {
                         return <Faq key={idx} items={node.items} />
                     }
@@ -416,11 +441,11 @@ export default function JsonRenderer({ content, interlinkedPosts = {} }: JsonRen
                         const posts = node.items
                             .map((item) => interlinkedPosts[item.slug])
                             .filter(Boolean) as Post[]
-                        if (posts.length === 0) return null
+                        if (posts.length === 0) return <span key={idx} />
                         return <InterlinkGroupExpand key={idx} posts={posts} />
                     }
                     default:
-                        return null
+                        return <span key={idx} />
                 }
             })}
         </div>

@@ -27,13 +27,9 @@ function fromRow(row: PostRow): Post {
         typeof row.reading_time_minutes === 'number' && Number.isFinite(row.reading_time_minutes)
             ? row.reading_time_minutes
             : computeReadingTime({
-                slug: row.slug,
                 title: row.title,
                 summary: row.summary,
-                tags,
-                cover: row.cover ?? undefined,
                 content: row.content,
-                date: row.published_at,
             })
 
     return {

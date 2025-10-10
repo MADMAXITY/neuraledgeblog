@@ -1,17 +1,9 @@
 ﻿import "./globals.css"
 import type { Metadata } from "next"
 import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google"
-import Link from "next/link"
-import Image from "next/image"
+import { Suspense } from "react"
 import { ThemeProvider } from "next-themes"
-import GitHubIcon from "@mui/icons-material/GitHub"
-import LinkedInIcon from "@mui/icons-material/LinkedIn"
-import XIcon from "@mui/icons-material/X"
-import LanguageIcon from "@mui/icons-material/Language"
-import SearchIcon from "@mui/icons-material/Search"
-import ThemeToggle from "@/components/ThemeToggle"
 import { absoluteUrl, siteUrl, websiteJsonLd } from "@/lib/seo"
-import NewsletterForm from "@/components/newsletter/NewsletterForm"
 import Header from "@/components/Header"
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" })
@@ -60,7 +52,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <body className={`${inter.variable} ${space.variable} ${jet.variable} font-body bg-background text-textPrimary`}>
                 <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
                     <div className="min-h-dvh flex flex-col">
-                        <Header />
+                        <Suspense fallback={<div className="h-16" />}>
+                            <Header />
+                        </Suspense>
                         <main className="flex-1">{children}</main>
                     </div>
                 </ThemeProvider>

@@ -40,6 +40,16 @@ export type ContentNode =
         type: 'interlinkGroup'
         items: Array<{ slug: string }>
     }
+    | {
+        type: 'interlink'
+        slug: string
+        text: string
+    }
+    | {
+        type: 'button'
+        text: string
+        link: string
+    }
     | { type: 'table'; headers: string[]; rows: string[][] }
 
 export type Post = {
