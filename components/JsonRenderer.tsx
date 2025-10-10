@@ -223,7 +223,7 @@ export default function JsonRenderer({ content, interlinkedPosts = {} }: JsonRen
                                     return (
                                         <div
                                             key={i}
-                                            className="basis-[min(20rem,100%)] lg:basis-[22rem] rounded-2xl bg-white/5 p-6 border border-white/10"
+                                            className="basis-[min(20rem,100%)] lg:basis-[22rem] rounded-2xl bg-token-surface p-6 border border-white/10"
                                         >
                                             <div className="mb-3 flex items-start gap-3">
                                                 <Icon
@@ -302,7 +302,7 @@ export default function JsonRenderer({ content, interlinkedPosts = {} }: JsonRen
                                                         {it.value}
                                                     </div>
                                                 </div>
-                                                <div className="text-base text-gray-200 font-medium flex-1 min-w-0 overflow-hidden text-ellipsis" dangerouslySetInnerHTML={{ __html: parseMarkdown(it.text) }}></div>
+                                                <div className="text-base text-token-secondary font-medium flex-1 min-w-0 overflow-hidden text-ellipsis" dangerouslySetInnerHTML={{ __html: parseMarkdown(it.text) }}></div>
                                             </div>
                                         )
                                     })}
@@ -397,7 +397,7 @@ export default function JsonRenderer({ content, interlinkedPosts = {} }: JsonRen
                         return (
                             <div key={idx} className="my-12 rounded-3xl bg-primaryGradient p-8 text-center">
                                 <h3 className="font-heading text-3xl text-white" dangerouslySetInnerHTML={{ __html: parseMarkdown(node.heading) }}></h3>
-                                <p className="mt-3 max-w-xl mx-auto text-white/80" dangerouslySetInnerHTML={{ __html: parseMarkdown(node.text) }}></p>
+                                <p className="mt-3 max-w-xl mx-auto text-token-secondary" dangerouslySetInnerHTML={{ __html: parseMarkdown(node.text) }}></p>
                                 <a
                                     href={node.buttonLink}
                                     target="_blank"
@@ -424,7 +424,7 @@ export default function JsonRenderer({ content, interlinkedPosts = {} }: JsonRen
                     case 'interlink': {
                         const linked = interlinkedPosts[node.slug]
                         return (
-                            <div key={idx} className="my-10 rounded-3xl border border-white/10 bg-white/5 p-6">
+                            <div key={idx} className="my-10 rounded-3xl border border-white/10 bg-token-surface p-6">
                                 <p className="text-textSecondary">{node.text}</p>
                                 {linked ? (
                                     <a href={`/blog/${linked.slug}`} className="mt-4 inline-flex items-center text-sm font-semibold text-cyan-400 hover:text-cyan-300">
@@ -459,6 +459,7 @@ function slugify(text: string) {
         .trim()
         .replace(/\s+/g, '-')
 } 
+
 
 
 
