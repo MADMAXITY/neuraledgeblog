@@ -25,7 +25,7 @@ export default function InterlinkGroupExpand({ posts }: InterlinkGroupExpandProp
     }, [showAll, scrollPosition])
 
     return (
-        <div ref={containerRef} className="mb-8 rounded-3xl ring-1 ring-white/10 bg-white/5 p-6">
+        <div ref={containerRef} className="mb-8 rounded-3xl border border-token-muted bg-token-surface p-6">
             <div className="mb-8 text-center">
                 <h3 className="font-heading text-2xl bg-gradient-to-r from-cyan-300 to-blue-400 bg-clip-text text-transparent drop-shadow-[0_0_20px_rgba(34,211,238,0.5)]">
                     Deep Dive
@@ -37,7 +37,7 @@ export default function InterlinkGroupExpand({ posts }: InterlinkGroupExpandProp
             <div className="grid gap-4">
                 {displayItems.map((post, linkIdx) => (
                     <Link key={linkIdx} href={`/blog/${post.slug}`} className="group block no-underline">
-                        <div className="block rounded-2xl border border-white/10 bg-gradient-to-br from-blue-900/20 to-cyan-900/20 p-4 no-underline transition-colors hover:from-blue-800/30 hover:to-cyan-800/30 h-full">
+                        <div className="block rounded-2xl border border-token-muted bg-gradient-to-br from-blue-900/20 to-cyan-900/20 p-4 no-underline transition-colors hover:from-blue-800/30 hover:to-cyan-800/30 h-full">
                             <div className="flex flex-col sm:flex-row gap-4">
                                 <div className="relative w-32 h-32 overflow-hidden rounded-lg flex-shrink-0">
                                     {post.cover ? (
@@ -87,7 +87,7 @@ export default function InterlinkGroupExpand({ posts }: InterlinkGroupExpandProp
                                 })
                             })
                         }}
-                        className="text-textSecondary hover:text-white transition-colors duration-200 cursor-pointer"
+                        className="text-textSecondary hover:text-token-primary transition-colors duration-200 cursor-pointer"
                         type="button"
                     >
                         {showAll ? 'Show Less' : `Show All (${posts.length})`}
@@ -97,3 +97,4 @@ export default function InterlinkGroupExpand({ posts }: InterlinkGroupExpandProp
         </div>
     )
 }
+

@@ -30,6 +30,30 @@ body {
     color: var(--text-primary);
 }
 
+.text-token-primary {
+    color: var(--text-primary);
+}
+
+.text-token-secondary {
+    color: var(--text-secondary);
+}
+
+.bg-token-surface {
+    background-color: var(--surface);
+}
+
+.border-token-muted {
+    border-color: color-mix(in srgb, var(--text-secondary) 25%, transparent);
+}
+
+.hover\:text-token-primary:hover {
+    color: var(--text-primary);
+}
+
+.hover\:text-token-secondary:hover {
+    color: var(--text-secondary);
+}
+
 /* Selection */
 ::selection {
     background: rgba(127, 29, 255, 0.4);

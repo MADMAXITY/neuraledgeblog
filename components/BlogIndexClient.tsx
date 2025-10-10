@@ -41,7 +41,7 @@ export default function BlogIndexClient({ posts }: { posts: Post[] }) {
                         <div className="hidden lg:block mb-6 h-10"></div>
                         <nav
                             ref={navRef}
-                            className="max-h-[28rem] overflow-y-auto thin-scrollbar space-y-1 text-sm font-medium font-inter text-white"
+                            className="max-h-[28rem] overflow-y-auto thin-scrollbar space-y-1 text-sm font-medium font-inter text-token-secondary"
                         >
                             <FilterItem label="All" active={activeTag === null} onClick={() => setActiveTag(null)} />
                             {allTags.map((tag) => (
@@ -58,7 +58,7 @@ export default function BlogIndexClient({ posts }: { posts: Post[] }) {
 
                 <section className="flex-1 -ml-4">
                     <div className="mb-8">
-                        <h1 className="text-5xl font-semibold text-white">Blogs</h1>
+                        <h1 className="text-5xl font-semibold text-token-primary">Blogs</h1>
                     </div>
                     <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 xl:grid-cols-4">
                         {visible.map((post) => (
@@ -70,7 +70,7 @@ export default function BlogIndexClient({ posts }: { posts: Post[] }) {
                         <div className="mt-14 flex justify-center lg:justify-start">
                             <button
                                 onClick={() => setCount((c) => c + 8)}
-                                className="rounded-full bg-white/5 px-7 py-2.5 text-sm font-semibold text-white/80 transition hover:bg-white/10"
+                                className="rounded-full border border-token-muted bg-token-surface px-7 py-2.5 text-sm font-semibold text-token-primary transition hover:opacity-90"
                             >
                                 Load more
                             </button>
@@ -84,7 +84,7 @@ export default function BlogIndexClient({ posts }: { posts: Post[] }) {
 
 function FilterItem({ label, active, onClick }: { label: string; active: boolean; onClick: () => void }) {
     const base = 'block px-3 py-2 text-left transition-colors duration-200'
-    const state = active ? ' text-white' : ' text-white/60 hover:text-white'
+    const state = active ? ' text-token-primary' : ' text-token-secondary hover:text-token-primary'
     return (
         <button onClick={onClick} className={base + state}>
             {label}

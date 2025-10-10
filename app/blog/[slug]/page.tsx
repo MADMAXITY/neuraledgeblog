@@ -90,11 +90,14 @@ export default async function PostPage({ params }: { params: { slug: string } })
                 </aside>
                 <div className="w-full min-w-0 flex-1">
                     <div className="mx-auto max-w-3xl py-10 text-center">
-                        <div className="mb-4 flex items-center justify-center gap-3 text-sm font-semibold font-body text-white/55">
+                        <div className="mb-4 flex items-center justify-center gap-3 text-sm font-semibold font-body text-token-secondary">
                             <time>{new Date(post.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</time>
                             {post.tags?.[0] && (
                                 <>
-                                    <span className="h-1 w-1 rounded-full bg-white/30" />
+                                    <span
+                                        className="h-1 w-1 rounded-full"
+                                        style={{ backgroundColor: 'color-mix(in srgb, var(--text-secondary) 60%, transparent)' }}
+                                    />
                                     <span>{post.tags[0]}</span>
                                 </>
                             )}
@@ -104,7 +107,7 @@ export default async function PostPage({ params }: { params: { slug: string } })
                     </div>
 
                     {post.cover && (
-                        <div className="relative my-12 mx-auto w-full max-w-5xl aspect-video overflow-hidden rounded-3xl ring-1 ring-white/10 bg-white/5">
+                        <div className="relative my-12 mx-auto w-full max-w-5xl aspect-video overflow-hidden rounded-3xl ring-1 ring-white/10 bg-token-surface">
                             <Image src={post.cover} alt="" fill className="object-cover" sizes="(min-width:1280px) 1024px, 100vw" />
                         </div>
                     )}

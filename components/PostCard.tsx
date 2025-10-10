@@ -24,7 +24,7 @@ export default function PostCard(props: PostCardProps) {
     return (
         <Link href={`/blog/${slug}`} prefetch className="group block h-full">
             <article className="flex h-full flex-col">
-                <div className="relative aspect-square w-full overflow-hidden rounded-lg bg-white/5 transition duration-300 group-hover:bg-white/10">
+                <div className="relative aspect-square w-full overflow-hidden rounded-lg bg-token-surface transition duration-300 group-hover:opacity-95">
                     {cover ? (
                         <Image
                             src={cover}
@@ -37,17 +37,20 @@ export default function PostCard(props: PostCardProps) {
                         <div className="absolute inset-0 bg-gradient-to-br from-[#1F1F2E] to-[#14141E]" />
                     )}
                 </div>
-                <h3 className="mt-2 font-heading text-base leading-tight text-white transition-colors duration-200 group-hover:text-white/80">
+                <h3 className="mt-2 font-heading text-base leading-tight text-token-primary transition-colors duration-200 group-hover:text-token-secondary">
                     {title}
                 </h3>
                 <div className="mt-2 flex items-center gap-3 text-sm font-semibold font-body">
                     {primaryTag ? (
                         <>
-                            <span className="text-white">{primaryTag}</span>
-                            <span className="h-1 w-1 rounded-full bg-white/30" />
+                            <span className="text-token-primary">{primaryTag}</span>
+                            <span
+                                className="h-1 w-1 rounded-full"
+                                style={{ backgroundColor: 'color-mix(in srgb, var(--text-secondary) 60%, transparent)' }}
+                            />
                         </>
                     ) : null}
-                    <time className="text-white/55">{formattedDate}</time>
+                    <time className="text-token-secondary">{formattedDate}</time>
                 </div>
             </article>
         </Link>

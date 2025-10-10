@@ -71,11 +71,11 @@ export default function Toc({ items }: { items: TocItem[] }) {
 
     return (
         <nav ref={navRef} className="max-h-96 overflow-y-auto thin-scrollbar">
-            <div className="mb-4 font-heading text-sm text-white/55">ON THIS PAGE</div>
-            <ul className="space-y-1 text-sm font-medium font-inter text-white">
+            <div className="mb-4 font-heading text-sm text-token-secondary">ON THIS PAGE</div>
+            <ul className="space-y-1 text-sm font-medium font-inter text-token-secondary">
                 {items.map((i) => {
                     const isActive = active === i.id
-                    const classes = isActive ? 'text-white' : 'text-white/60 hover:text-white'
+                    const classes = isActive ? 'text-token-primary' : 'text-token-secondary hover:text-token-primary'
                     const indent =
                         {
                             1: '',

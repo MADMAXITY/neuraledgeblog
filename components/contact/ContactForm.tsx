@@ -30,7 +30,7 @@ export default function ContactForm() {
           required
           value={form.name}
           onChange={(e) => setForm({ ...form, name: e.target.value })}
-          className="mt-1 w-full rounded-2xl bg-white/5 px-4 py-2 text-sm ring-1 ring-white/10 focus:outline-none focus:ring-2 focus:ring-accentCyan/50"
+          className="mt-1 w-full rounded-2xl border border-token-muted bg-token-surface px-4 py-2 text-sm text-token-primary focus:outline-none focus:ring-2 focus:ring-accentCyan/50"
         />
       </div>
       <div>
@@ -40,7 +40,7 @@ export default function ContactForm() {
           type="email"
           value={form.email}
           onChange={(e) => setForm({ ...form, email: e.target.value })}
-          className="mt-1 w-full rounded-2xl bg-white/5 px-4 py-2 text-sm ring-1 ring-white/10 focus:outline-none focus:ring-2 focus:ring-accentCyan/50"
+          className="mt-1 w-full rounded-2xl border border-token-muted bg-token-surface px-4 py-2 text-sm text-token-primary focus:outline-none focus:ring-2 focus:ring-accentCyan/50"
         />
       </div>
       <div>
@@ -50,13 +50,13 @@ export default function ContactForm() {
           rows={6}
           value={form.message}
           onChange={(e) => setForm({ ...form, message: e.target.value })}
-          className="mt-1 w-full rounded-2xl bg-white/5 px-4 py-2 text-sm ring-1 ring-white/10 focus:outline-none focus:ring-2 focus:ring-accentCyan/50"
+          className="mt-1 w-full rounded-2xl border border-token-muted bg-token-surface px-4 py-2 text-sm text-token-primary focus:outline-none focus:ring-2 focus:ring-accentCyan/50"
         />
       </div>
       <div className="flex items-center gap-3">
         <button
           disabled={status === 'loading'}
-          className="rounded-2xl bg-white/5 px-4 py-2 text-sm text-textPrimary ring-1 ring-white/10 hover:bg-white/10 hover:ring-white/20 disabled:opacity-60"
+          className="rounded-2xl border border-token-muted bg-token-surface px-4 py-2 text-sm text-token-primary hover:opacity-90 disabled:opacity-60"
         >
           {status === 'loading' ? 'Sending…' : 'Send'}
         </button>

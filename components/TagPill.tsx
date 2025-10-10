@@ -4,7 +4,7 @@ type Props = { tag: string; href?: string }
 
 export function TagPill({ tag, href }: Props) {
   const content = (
-    <span className="inline-flex items-center rounded-2xl bg-white/5 px-3 py-1 text-xs text-textSecondary ring-1 ring-white/10 hover:ring-white/20 transition">
+    <span className="inline-flex items-center rounded-2xl border border-token-muted bg-token-surface px-3 py-1 text-xs text-token-secondary transition hover:opacity-90">
       #{tag}
     </span>
   )

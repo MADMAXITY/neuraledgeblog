@@ -30,11 +30,11 @@ export default function NewsletterForm() {
         value={email}
         onChange={(e) => setEmail(e.target.value)}
         placeholder="you@company.com"
-        className="flex-1 rounded-2xl bg-white/5 px-4 py-2 text-sm ring-1 ring-white/10 focus:outline-none focus:ring-2 focus:ring-accentCyan/50"
+        className="flex-1 rounded-2xl border border-token-muted bg-token-surface px-4 py-2 text-sm text-token-primary focus:outline-none focus:ring-2 focus:ring-accentCyan/50"
       />
       <button
         disabled={status === 'loading'}
-        className="rounded-2xl bg-white/5 px-3 py-2 text-sm text-textPrimary ring-1 ring-white/10 hover:bg-white/10 hover:ring-white/20 disabled:opacity-60"
+        className="rounded-2xl border border-token-muted bg-token-surface px-3 py-2 text-sm text-token-primary hover:opacity-90 disabled:opacity-60"
       >
         {status === 'success' ? 'Subscribed' : status === 'loading' ? 'Joining…' : 'Join'}
       </button>
