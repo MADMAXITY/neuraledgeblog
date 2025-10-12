@@ -50,7 +50,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd()) }} />
             </head>
             <body className={`${inter.variable} ${space.variable} ${jet.variable} font-body bg-background text-textPrimary`}>
-                <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
+                <ThemeProvider attribute="class" defaultTheme="dark" forcedTheme="dark" enableSystem={false}>
                     <div className="min-h-dvh flex flex-col">
                         <Suspense fallback={<div className="h-16" />}>
                             <Header />

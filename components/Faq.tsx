@@ -6,9 +6,9 @@ import Icon from '@/components/Icon'
 function FaqItem({ q, a }: { q: string; a: string }) {
     const [isOpen, setIsOpen] = useState(false)
     return (
-        <div className="border-b border-white/10">
+        <div className="border-b border-white/10 dark:border-white/10 light:border-black/10">
             <button
-                className="flex w-full items-center justify-between py-4 text-left font-heading text-lg text-textPrimary"
+                className="flex w-full items-center justify-between py-4 text-left font-heading text-lg text-textPrimary hover:text-cyan-500 transition-colors"
                 onClick={() => setIsOpen(!isOpen)}
             >
                 <span>{q}</span>

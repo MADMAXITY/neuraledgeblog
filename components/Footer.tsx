@@ -6,8 +6,8 @@ import LinkedInIcon from "@mui/icons-material/LinkedIn"
 
 export default function Footer() {
     return (
-        <footer className="border-t border-white/5">
-            <div className="mx-auto grid max-w-7xl grid-cols-1 items-start gap-8 px-6 py-10 md:grid-cols-3">
+        <footer className="border-t border-white/5 bg-gradient-to-b from-transparent to-black/20">
+            <div className="mx-auto grid max-w-7xl grid-cols-1 items-start gap-8 px-6 py-16 md:grid-cols-3">
                 <div className="md:col-span-2">
                     <h3 className="font-heading text-lg">
                         <span className="bg-gradient-to-r from-[#7F1DFF] to-[#FF0080] bg-clip-text text-transparent">Get templates & insights</span>

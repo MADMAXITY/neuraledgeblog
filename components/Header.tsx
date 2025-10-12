@@ -5,8 +5,6 @@ import Image from "next/image"
 import SearchIcon from "@mui/icons-material/Search"
 import { useState, useEffect } from "react"
 import { useRouter, usePathname, useSearchParams } from "next/navigation"
-import ThemeToggle from "@/components/ThemeToggle"
-
 export default function Header() {
     const router = useRouter()
     const pathname = usePathname()
@@ -47,14 +45,12 @@ export default function Header() {
     }
 
     return (
-        <header className="sticky top-0 z-40 border-b border-transparent bg-black/60 backdrop-blur">
-            <div className="flex w-full items-center justify-between px-4 sm:px-6 xl:px-8 py-3">
+        <header className="sticky top-0 z-40 border-b border-white/5 bg-background/80 backdrop-blur-xl shadow-sm">
+            <div className="flex w-full items-center justify-between px-4 sm:px-6 xl:px-8 py-4">
                 <Link href="/" className="flex items-center pl-1">
-                    <Image src="/logo.png" alt="NeuralEdge Lab" width={132} height={32} priority className="h-10 w-auto" />
+                    <Image src="/logo.png" alt="NeuralEdge Lab" width={132} height={32} priority className="h-10 w-auto logo-image" />
                 </Link>
-                <div className="flex items-center gap-4">
-                    <ThemeToggle />
-                    <nav className="hidden items-center gap-7 text-sm font-medium text-token-secondary md:flex">
+                <nav className="hidden items-center gap-7 text-sm font-medium text-token-secondary md:flex">
                         <div className="flex items-center gap-3">
                             {isSearchVisible ? (
                                 <form onSubmit={(e) => e.preventDefault()}>
@@ -88,7 +84,7 @@ export default function Header() {
                             Contact
                         </Link>
                         <a
-                            className="group relative inline-flex items-center justify-center rounded-full bg-[#7c4ec7] px-6 py-2 text-sm font-semibold text-white transition-all duration-300 hover:bg-[#7c4ec7]/90"
+                            className="group relative inline-flex items-center justify-center rounded-full bg-gradient-to-r from-[#7F1DFF] to-[#FF0080] px-6 py-2.5 text-sm font-semibold text-white transition-all duration-300 hover:shadow-lg hover:shadow-purple-500/30 hover:scale-105"
                             href="https://neuraledge.live/book-a-call"
                             target="_blank"
                             rel="noopener noreferrer"
@@ -96,7 +92,6 @@ export default function Header() {
                             <span className="relative z-10">Book A Call</span>
                         </a>
                     </nav>
-                </div>
             </div>
         </header>
     )

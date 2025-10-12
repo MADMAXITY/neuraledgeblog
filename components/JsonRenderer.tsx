@@ -162,7 +162,7 @@ export default function JsonRenderer({ content, interlinkedPosts = {} }: JsonRen
                         const style = calloutStyles[node.calloutType]
 
                         return (
-                            <div key={idx} className={`my-6 rounded-2xl ring-1 ${style.borderClassName} ${style.bgClassName}`}>
+                            <div key={idx} className={`my-8 rounded-xl border ${style.borderClassName}`} style={{ background: 'rgba(0, 0, 0, 0.2)' }}>
                                 <div className={`flex items-center gap-3 px-4 py-3 ${style.className}`}>
                                     <Icon name={style.icon} fontSize="small" />
                                     <div className={`font-heading text-sm font-bold bg-gradient-to-r bg-clip-text text-transparent ${style.gradient} ${style.glow}`}>{style.label}</div>
@@ -225,18 +225,18 @@ export default function JsonRenderer({ content, interlinkedPosts = {} }: JsonRen
                                             key={i}
                                             className="basis-[min(20rem,100%)] lg:basis-[22rem] rounded-2xl bg-token-surface p-6 border border-white/10"
                                         >
-                                            <div className="mb-3 flex items-start gap-3">
+                                            <div className="mb-4 flex items-center gap-4">
                                                 <Icon
                                                     name={it.icon}
-                                                    className={`mt-1 h-8 w-8 ${iconClass}`}
+                                                    className={`h-10 w-10 flex-shrink-0 ${iconClass}`}
                                                 />
                                                 <h3
-                                                    className={`m-0 bg-gradient-to-r bg-clip-text text-lg font-bold text-transparent ${headingClass}`}
+                                                    className={`m-0 bg-gradient-to-r bg-clip-text text-xl font-bold text-transparent leading-tight ${headingClass}`}
                                                 >
                                                     {it.title}
                                                 </h3>
                                             </div>
-                                            <p className="text-gray-300" dangerouslySetInnerHTML={{ __html: parseMarkdown(it.text) }}></p>
+                                            <p className="text-textSecondary leading-relaxed" dangerouslySetInnerHTML={{ __html: parseMarkdown(it.text) }}></p>
                                         </div>
                                     )
                                 })}
@@ -255,14 +255,14 @@ export default function JsonRenderer({ content, interlinkedPosts = {} }: JsonRen
                                         <div key={i} className="basis-[min(14rem,100%)] md:basis-[18rem] lg:basis-[20rem]">
                                             <Icon
                                                 name={it.icon}
-                                                className={`mx-auto h-10 w-10 ${iconClass}`}
+                                                className={`mx-auto h-12 w-12 ${iconClass}`}
                                             />
                                             <h4
-                                                className={`mt-4 font-bold bg-gradient-to-r bg-clip-text text-transparent ${headingClass}`}
+                                                className={`mt-4 font-bold text-lg bg-gradient-to-r bg-clip-text text-transparent ${headingClass}`}
                                             >
                                                 {it.title}
                                             </h4>
-                                            <p className="mt-1 text-sm text-textSecondary" dangerouslySetInnerHTML={{ __html: parseMarkdown(it.text) }}></p>
+                                            <p className="mt-2 text-base text-textSecondary leading-relaxed" dangerouslySetInnerHTML={{ __html: parseMarkdown(it.text) }}></p>
                                         </div>
                                     )
                                 })}
@@ -395,17 +395,23 @@ export default function JsonRenderer({ content, interlinkedPosts = {} }: JsonRen
                     }
                     case 'ctaBlock': {
                         return (
-                            <div key={idx} className="my-12 rounded-3xl bg-primaryGradient p-8 text-center">
-                                <h3 className="font-heading text-3xl text-white" dangerouslySetInnerHTML={{ __html: parseMarkdown(node.heading) }}></h3>
-                                <p className="mt-3 max-w-xl mx-auto text-token-secondary" dangerouslySetInnerHTML={{ __html: parseMarkdown(node.text) }}></p>
-                                <a
-                                    href={node.buttonLink}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="mt-6 inline-flex items-center justify-center rounded-full bg-black/50 px-8 py-3 text-sm font-semibold text-white transition-colors duration-300 hover:bg-black/60"
-                                >
-                                    {node.buttonText}
-                                </a>
+                            <div key={idx} className="my-16 overflow-hidden rounded-2xl border border-white/10 bg-surface">
+                                <div className="relative p-10 sm:p-12">
+                                    <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/5 via-transparent to-purple-500/5" />
+                                    <div className="relative">
+                                        <h3 className="font-heading text-2xl sm:text-3xl font-bold text-textPrimary mb-4" dangerouslySetInnerHTML={{ __html: parseMarkdown(node.heading) }}></h3>
+                                        <p className="text-base sm:text-lg text-textSecondary leading-relaxed mb-8 max-w-3xl" dangerouslySetInnerHTML={{ __html: parseMarkdown(node.text) }}></p>
+                                        <a
+                                            href="/contact"
+                                            className="inline-flex items-center justify-center gap-2 rounded-lg bg-cyan-600 px-8 py-3.5 text-base font-semibold text-white shadow-lg shadow-cyan-600/30 transition-all duration-300 hover:bg-cyan-700 hover:shadow-xl hover:shadow-cyan-600/40 hover:-translate-y-0.5"
+                                        >
+                                            {node.buttonText}
+                                            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                                            </svg>
+                                        </a>
+                                    </div>
+                                </div>
                             </div>
                         )
                     }

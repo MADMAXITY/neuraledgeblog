@@ -4,21 +4,14 @@
 
 :root {
     --background: #000000;
-    --surface: #121212;
-    --text-primary: #E5E7EB;
-    --text-secondary: #B0B0B8;
+    --surface: #1A1A1F;
+    --text-primary: #FFFFFF;
+    --text-secondary: #B4B4B8;
     --accent-cyan: #22D3EE;
-}
-
-/* Light theme overrides (subtle, not pure white) */
-:root.light {
-    --background: #F3F5F7;
-    /* soft gray */
-    --surface: #E9ECF1;
-    /* light panel */
-    --text-primary: #0B0B11;
-    --text-secondary: #3F3F46;
-    --accent-cyan: #0EA5B7;
+    --accent-purple: #A855F7;
+    --accent-gradient: linear-gradient(135deg, #7F1DFF 0%, #FF0080 100%);
+    --card-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+    --card-shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.4);
 }
 
 html {
@@ -75,8 +68,690 @@ body {
 
 /* Prose overrides */
 .prose {
-    @apply prose-invert prose-headings:font-heading prose-p:font-body prose-p:leading-relaxed prose-code:font-mono;
+    @apply prose-headings:font-heading prose-p:font-body prose-p:leading-relaxed prose-code:font-mono;
+    max-width: none;
 }
+
+.prose h1 {
+    font-size: 2.5rem;
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-top: 0;
+    margin-bottom: 2rem;
+    background: linear-gradient(135deg, #22D3EE 0%, #A855F7 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.prose h2 {
+    font-size: 2.25rem;
+    line-height: 1.3;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-top: 4rem;
+    margin-bottom: 1.5rem;
+    background: linear-gradient(135deg, #22D3EE 0%, #60A5FA 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.prose h3 {
+    font-size: 1.75rem;
+    line-height: 1.4;
+    font-weight: 600;
+    margin-top: 3rem;
+    margin-bottom: 1rem;
+    color: var(--text-primary);
+}
+
+.prose p {
+    font-size: 1.125rem;
+    line-height: 1.8;
+    margin-top: 1.5rem;
+    margin-bottom: 1.5rem;
+    color: var(--text-secondary);
+}
+
+.prose strong {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.prose a {
+    color: var(--accent-cyan);
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+}
+
+.prose a:hover {
+    opacity: 0.8;
+    text-decoration: underline;
+}
+
+.prose code {
+    font-size: 0.9em;
+    padding: 0.2em 0.4em;
+    background-color: var(--surface);
+    border-radius: 0.25rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.prose pre {
+    background-color: var(--surface);
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    overflow-x: auto;
+}
+
+.prose ul, .prose ol {
+    margin-top: 1.25rem;
+    margin-bottom: 1.25rem;
+}
+
+.prose li {
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Premium card styles */
+.premium-card {
+    background-color: var(--surface);
+    border-radius: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: var(--card-shadow);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.premium-card:hover {
+    box-shadow: var(--card-shadow-hover);
+    transform: translateY(-2px);
+}
+
+/* Blog content enhancements */
+.prose .bg-token-surface {
+    background-color: var(--surface);
+    backdrop-filter: blur(8px);
+}
+
+.prose > div {
+    max-width: 100%;
+}
+
+/* Better spacing for feature grids */
+.prose > div[class*="my-"] {
+    margin-top: 4rem;
+    margin-bottom: 4rem;
+}
+
+/* Improved card hover effects */
+.group:hover .drop-shadow-\[0_0_4px_\#fb923c\],
+.group:hover .drop-shadow-\[0_0_4px_\#22d3ee\],
+.group:hover .drop-shadow-\[0_0_4px_\#f43f5e\],
+.group:hover .drop-shadow-\[0_0_4px_\#84cc16\],
+.group:hover .drop-shadow-\[0_0_4px_\#8b5cf6\] {
+    filter: drop-shadow(0 0 8px currentColor);
+}
+
+/* Better list styling */
+.prose ul li,
+.prose ol li {
+    color: var(--text-secondary);
+    margin-top: 0.75rem;
+    margin-bottom: 0.75rem;
+    line-height: 1.7;
+}
+
+/* Callout improvements */
+.prose > div[class*="rounded-xl"] {
+    margin-top: 2.5rem;
+    margin-bottom: 2.5rem;
+}
+
+/* Feature Grid Improvements - Perfect Centering for Any Item Count */
+.prose .flex.flex-wrap.justify-center {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 1.5rem !important;
+    max-width: 80rem !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    margin-top: 4rem !important;
+    margin-bottom: 4rem !important;
+}
+
+.prose .flex.flex-wrap.justify-center > div {
+    flex: 0 1 calc(50% - 0.75rem) !important;
+    max-width: 28rem !important;
+    min-width: 22rem !important;
+    padding: 2rem !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+/* Mobile: Full width */
+@media (max-width: 768px) {
+    .prose .flex.flex-wrap.justify-center > div {
+        flex: 0 1 100% !important;
+        min-width: 100% !important;
+    }
+}
+
+/* Tablet: 2 columns */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .prose .flex.flex-wrap.justify-center > div {
+        flex: 0 1 calc(50% - 0.75rem) !important;
+    }
+}
+
+/* Desktop: 2-3 columns depending on space */
+@media (min-width: 1025px) {
+    .prose .flex.flex-wrap.justify-center > div {
+        flex: 0 1 calc(33.333% - 1rem) !important;
+        max-width: 26rem !important;
+    }
+}
+
+.prose .flex.flex-wrap.justify-center > div:hover {
+    transform: translateY(-4px) !important;
+    border-color: rgba(255, 255, 255, 0.2) !important;
+    box-shadow: 0 20px 25px -5px rgba(34, 211, 238, 0.1), 0 10px 10px -5px rgba(168, 85, 247, 0.1) !important;
+}
+
+.prose .flex.flex-wrap.justify-center > div > div {
+    display: flex !important;
+    align-items: center !important;
+    gap: 1rem !important;
+    margin-bottom: 1rem !important;
+}
+
+.prose .flex.flex-wrap.justify-center > div h3 {
+    font-size: 1.25rem !important;
+    margin: 0 !important;
+    line-height: 1.4 !important;
+}
+
+.prose .flex.flex-wrap.justify-center > div p {
+    font-size: 1rem !important;
+    line-height: 1.7 !important;
+    margin: 0 !important;
+}
+
+.prose .flex.flex-wrap.justify-center > div svg,
+.prose .flex.flex-wrap.justify-center > div .drop-shadow-\[0_0_4px_\#fb923c\],
+.prose .flex.flex-wrap.justify-center > div .drop-shadow-\[0_0_4px_\#22d3ee\],
+.prose .flex.flex-wrap.justify-center > div .drop-shadow-\[0_0_4px_\#f43f5e\],
+.prose .flex.flex-wrap.justify-center > div .drop-shadow-\[0_0_4px_\#84cc16\],
+.prose .flex.flex-wrap.justify-center > div .drop-shadow-\[0_0_4px_\#8b5cf6\],
+.prose .flex.flex-wrap.justify-center > div .drop-shadow-\[0_0_4px_\#fbbf24\],
+.prose .flex.flex-wrap.justify-center > div .drop-shadow-\[0_0_4px_\#14b8a6\],
+.prose .flex.flex-wrap.justify-center > div .drop-shadow-\[0_0_4px_\#f472b6\],
+.prose .flex.flex-wrap.justify-center > div .drop-shadow-\[0_0_4px_\#3b82f6\],
+.prose .flex.flex-wrap.justify-center > div .drop-shadow-\[0_0_4px_\#34d399\] {
+    width: 2.5rem !important;
+    height: 2.5rem !important;
+    flex-shrink: 0 !important;
+    transition: transform 0.3s ease !important;
+}
+
+.prose .flex.flex-wrap.justify-center > div:hover svg,
+.prose .flex.flex-wrap.justify-center > div:hover .drop-shadow-\[0_0_4px_\#fb923c\],
+.prose .flex.flex-wrap.justify-center > div:hover .drop-shadow-\[0_0_4px_\#22d3ee\],
+.prose .flex.flex-wrap.justify-center > div:hover .drop-shadow-\[0_0_4px_\#f43f5e\],
+.prose .flex.flex-wrap.justify-center > div:hover .drop-shadow-\[0_0_4px_\#84cc16\],
+.prose .flex.flex-wrap.justify-center > div:hover .drop-shadow-\[0_0_4px_\#8b5cf6\],
+.prose .flex.flex-wrap.justify-center > div:hover .drop-shadow-\[0_0_4px_\#fbbf24\],
+.prose .flex.flex-wrap.justify-center > div:hover .drop-shadow-\[0_0_4px_\#14b8a6\],
+.prose .flex.flex-wrap.justify-center > div:hover .drop-shadow-\[0_0_4px_\#f472b6\],
+.prose .flex.flex-wrap.justify-center > div:hover .drop-shadow-\[0_0_4px_\#3b82f6\],
+.prose .flex.flex-wrap.justify-center > div:hover .drop-shadow-\[0_0_4px_\#34d399\] {
+    transform: scale(1.1) !important;
+}
+
+.prose .flex.flex-wrap.justify-center > div h3 {
+    font-size: 1.25rem !important;
+    margin-bottom: 1rem !important;
+}
+
+.prose .flex.flex-wrap.justify-center > div p {
+    font-size: 1rem !important;
+    line-height: 1.7 !important;
+    color: var(--text-secondary) !important;
+}
+
+.prose .flex.flex-wrap.justify-center > div .drop-shadow-\[0_0_4px_\#fb923c\],
+.prose .flex.flex-wrap.justify-center > div .drop-shadow-\[0_0_4px_\#22d3ee\],
+.prose .flex.flex-wrap.justify-center > div .drop-shadow-\[0_0_4px_\#f43f5e\],
+.prose .flex.flex-wrap.justify-center > div .drop-shadow-\[0_0_4px_\#84cc16\],
+.prose .flex.flex-wrap.justify-center > div .drop-shadow-\[0_0_4px_\#8b5cf6\],
+.prose .flex.flex-wrap.justify-center > div .drop-shadow-\[0_0_4px_\#fbbf24\],
+.prose .flex.flex-wrap.justify-center > div .drop-shadow-\[0_0_4px_\#14b8a6\],
+.prose .flex.flex-wrap.justify-center > div .drop-shadow-\[0_0_4px_\#f472b6\],
+.prose .flex.flex-wrap.justify-center > div .drop-shadow-\[0_0_4px_\#3b82f6\],
+.prose .flex.flex-wrap.justify-center > div .drop-shadow-\[0_0_4px_\#34d399\] {
+    width: 2.5rem !important;
+    height: 2.5rem !important;
+    transition: transform 0.3s ease !important;
+}
+
+.prose .flex.flex-wrap.justify-center > div:hover .drop-shadow-\[0_0_4px_\#fb923c\],
+.prose .flex.flex-wrap.justify-center > div:hover .drop-shadow-\[0_0_4px_\#22d3ee\],
+.prose .flex.flex-wrap.justify-center > div:hover .drop-shadow-\[0_0_4px_\#f43f5e\],
+.prose .flex.flex-wrap.justify-center > div:hover .drop-shadow-\[0_0_4px_\#84cc16\],
+.prose .flex.flex-wrap.justify-center > div:hover .drop-shadow-\[0_0_4px_\#8b5cf6\],
+.prose .flex.flex-wrap.justify-center > div:hover .drop-shadow-\[0_0_4px_\#fbbf24\],
+.prose .flex.flex-wrap.justify-center > div:hover .drop-shadow-\[0_0_4px_\#14b8a6\],
+.prose .flex.flex-wrap.justify-center > div:hover .drop-shadow-\[0_0_4px_\#f472b6\],
+.prose .flex.flex-wrap.justify-center > div:hover .drop-shadow-\[0_0_4px_\#3b82f6\],
+.prose .flex.flex-wrap.justify-center > div:hover .drop-shadow-\[0_0_4px_\#34d399\] {
+    transform: scale(1.1) !important;
+}
+
+/* Stats List Improvements */
+.prose section > div.divide-y {
+    background-color: var(--surface);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.prose section > div.divide-y > div {
+    padding-top: 1rem !important;
+    padding-bottom: 1rem !important;
+    transition: background-color 0.2s ease !important;
+}
+
+.prose section > div.divide-y > div:hover {
+    background-color: rgba(255, 255, 255, 0.03);
+    border-radius: 0.5rem;
+}
+
+.prose section h2 {
+    font-size: 1.875rem !important;
+    margin-bottom: 1.5rem !important;
+}
+
+/* Process Steps Improvements */
+.prose .border-l.border-gray-200 {
+    border-color: rgba(156, 163, 175, 0.3) !important;
+    padding-left: 1.5rem;
+}
+
+.prose .border-l.border-gray-200 > div {
+    padding-bottom: 1.25rem;
+}
+
+.prose .border-l.border-gray-200 h3 {
+    font-size: 1.375rem !important;
+    margin-bottom: 0.75rem !important;
+}
+
+.prose .border-l.border-gray-200 p {
+    font-size: 1.0625rem !important;
+    line-height: 1.75 !important;
+}
+
+/* Table Improvements */
+.prose table {
+    margin-top: 3rem !important;
+    margin-bottom: 3rem !important;
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+}
+
+.prose table thead th {
+    padding: 1rem 1.25rem !important;
+    font-size: 1rem !important;
+    font-weight: 900 !important;
+}
+
+.prose table tbody td {
+    padding: 1rem 1.25rem !important;
+    font-size: 0.9375rem !important;
+}
+
+.prose table tbody tr:hover {
+    background-color: rgba(255, 255, 255, 0.03) !important;
+}
+
+/* Icon Bar (text-center items) Improvements - Perfect Centering */
+.prose > div[class*="text-center"] {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 2rem !important;
+    max-width: 70rem !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    margin-top: 4rem !important;
+    margin-bottom: 4rem !important;
+}
+
+.prose > div[class*="text-center"] > div {
+    flex: 0 1 calc(33.333% - 1.33rem) !important;
+    max-width: 20rem !important;
+    min-width: 16rem !important;
+    padding: 1.5rem !important;
+    transition: transform 0.3s ease !important;
+}
+
+/* Mobile: Full width */
+@media (max-width: 640px) {
+    .prose > div[class*="text-center"] > div {
+        flex: 0 1 100% !important;
+        min-width: 100% !important;
+    }
+}
+
+/* Small tablet: 2 columns */
+@media (min-width: 641px) and (max-width: 1024px) {
+    .prose > div[class*="text-center"] > div {
+        flex: 0 1 calc(50% - 1rem) !important;
+    }
+}
+
+/* Desktop: 3 columns */
+@media (min-width: 1025px) {
+    .prose > div[class*="text-center"] > div {
+        flex: 0 1 calc(33.333% - 1.33rem) !important;
+    }
+}
+
+.prose > div[class*="text-center"] > div:hover {
+    transform: translateY(-4px) !important;
+}
+
+/* Center icon and align text properly */
+.prose > div[class*="text-center"] > div > svg {
+    display: block !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    margin-bottom: 1rem !important;
+}
+
+.prose > div[class*="text-center"] h4 {
+    font-size: 1.125rem !important;
+    margin-top: 0.5rem !important;
+    margin-bottom: 0.75rem !important;
+    text-align: center !important;
+}
+
+.prose > div[class*="text-center"] p {
+    font-size: 0.9375rem !important;
+    text-align: center !important;
+}
+
+/* Blockquote Improvements */
+.prose blockquote {
+    margin-top: 3rem !important;
+    margin-bottom: 3rem !important;
+    padding-left: 1.5rem !important;
+}
+
+.prose blockquote p {
+    font-size: 1.25rem !important;
+    font-style: italic;
+    line-height: 1.8 !important;
+}
+
+/* Code Block Improvements */
+.prose pre {
+    margin-top: 2.5rem !important;
+    margin-bottom: 2.5rem !important;
+}
+
+/* Image Improvements */
+.prose figure {
+    margin-top: 3rem !important;
+    margin-bottom: 3rem !important;
+}
+
+.prose figure img {
+    border-radius: 1rem;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.prose figure figcaption {
+    margin-top: 1rem;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    text-align: center;
+}
+
+/* Logo visibility in light mode */
+.logo-image {
+    transition: filter 0.2s ease;
+}
+
+/* Smooth transitions for theme changes */
+*, *::before, *::after {
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+/* Better button styling for light mode */
+
+/* Improved Text Readability for Dark Mode */
+.prose {
+    color: #E5E7EB;
+}
+
+.prose p,
+.prose li,
+.prose td,
+.prose .text-textSecondary {
+    color: #D1D5DB !important;
+}
+
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4,
+.prose h5,
+.prose h6,
+.prose .text-textPrimary {
+    color: #F9FAFB !important;
+}
+
+.prose strong {
+    color: #F3F4F6;
+}
+
+.prose a {
+    color: #22D3EE;
+}
+
+.prose a:hover {
+    color: #06B6D4;
+}
+
+/* Improved Text Readability for Light Mode */
+
+/* Better card contrast in light mode */
+
+/* CTA Block - Professional Design */
+.prose > div > div > div.relative > h3 {
+    background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent-cyan) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+
+/* Dark mode CTA enhancements */
+.prose > div.rounded-2xl.border.border-white\/10.bg-surface {
+    background: linear-gradient(135deg, rgba(15, 15, 20, 0.95), rgba(15, 15, 20, 0.98));
+    backdrop-filter: blur(8px);
+}
+
+/* Enhanced Readability - Dark Mode */
+.prose {
+    color: #E8E8EA !important;
+}
+
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4,
+.prose h5,
+.prose h6 {
+    color: #FFFFFF !important;
+}
+
+.prose p,
+.prose li,
+.prose td {
+    color: #C8C8CC !important;
+}
+
+.prose strong {
+    color: #FFFFFF !important;
+}
+
+.prose a {
+    color: #22D3EE !important;
+}
+
+.prose a:hover {
+    color: #06B6D4 !important;
+}
+
+/* Enhanced Readability - Light Mode */
+
+/* Text utility classes */
+.text-textPrimary {
+    color: var(--text-primary) !important;
+}
+
+.text-textSecondary {
+    color: var(--text-secondary) !important;
+}
+
+/* Card backgrounds for better contrast */
+.bg-surface,
+.bg-token-surface {
+    background-color: var(--surface) !important;
+}
+
+/* Feature cards and icon bars */
+.prose .flex.flex-wrap.justify-center > div {
+    background-color: var(--surface) !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.prose .flex.flex-wrap.justify-center > div h3 {
+    color: #FFFFFF !important;
+}
+
+.prose .flex.flex-wrap.justify-center > div p {
+    color: #C8C8CC !important;
+}
+
+/* Icon bar improvements */
+.prose > div[class*="text-center"] h4 {
+    color: #FFFFFF !important;
+}
+
+.prose > div[class*="text-center"] p {
+    color: #C8C8CC !important;
+}
+
+/* CTA section specific fixes */
+.prose > div.rounded-2xl.border > div > div.relative > h3 {
+    color: #FFFFFF !important;
+}
+
+.prose > div.rounded-2xl.border > div > div.relative > p {
+    color: #C8C8CC !important;
+}
+
+/* Stats list improvements */
+.prose section h2 {
+    color: #FFFFFF !important;
+}
+
+.prose section > div.divide-y > div {
+    color: #C8C8CC !important;
+}
+
+/* Better contrast for surface backgrounds in dark mode */
+:root .bg-surface,
+:root .bg-token-surface {
+    background-color: #1A1A1F !important;
+}
+
+/* Better surface colors for cards */
+.prose .flex.flex-wrap.justify-center > div,
+.prose > div[class*="text-center"] > div {
+    background: linear-gradient(135deg, rgba(26, 26, 31, 0.95), rgba(26, 26, 31, 0.98)) !important;
+}
+
+/* CTA Button Improvements */
+.prose a[class*="bg-cyan-600"] {
+    background-color: #0891B2 !important;
+    color: #FFFFFF !important;
+    font-weight: 600;
+}
+
+.prose a[class*="bg-cyan-600"]:hover {
+    background-color: #0E7490 !important;
+}
+
+/* FAQ Component Improvements */
+.border-white\/10 {
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Ensure FAQ text is visible */
+.text-textPrimary {
+    color: var(--text-primary) !important;
+}
+
+.text-textSecondary {
+    color: var(--text-secondary) !important;
+}
+
+/* CTA Section - Light Mode Text Visibility */
+
+/* Make sure CTA text uses proper variables */
+.prose > div.rounded-2xl.border h3.text-textPrimary {
+    color: var(--text-primary) !important;
+}
+
+.prose > div.rounded-2xl.border p.text-textSecondary {
+    color: var(--text-secondary) !important;
+}
+
+/* Loading Animation Styles */
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+        animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+    }
+    50% {
+        transform: translateY(-25%);
+        animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
+    }
+}
+
+.animate-spin {
+    animation: spin 1s linear infinite;
+}
+
+.animate-bounce {
+    animation: bounce 1s infinite;
+}
+
+/* Loading container improvements */
 
 /***** Scrollbar (WebKit) *****/
 *::-webkit-scrollbar {
@@ -105,7 +780,6 @@ body {
     scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
 }
 
-
 .thin-scrollbar::-webkit-scrollbar {
     width: 2px;
     /* Chrome, Safari and Opera */
@@ -125,7 +799,6 @@ body {
 .thin-scrollbar:hover::-webkit-scrollbar-thumb {
     background: rgba(255, 255, 255, 0.2);
 }
-
 
 .thin-scrollbar::-webkit-scrollbar-thumb:hover {
     background: rgba(255, 255, 255, 0.3);
