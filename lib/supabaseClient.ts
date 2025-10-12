@@ -1,10 +1,6 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 
-let cached: SupabaseClient | null = null
-
 export function getServiceSupabaseClient(): SupabaseClient {
-    if (cached) return cached
-
     const url = process.env.SUPABASE_URL
     const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY
 
@@ -12,11 +8,9 @@ export function getServiceSupabaseClient(): SupabaseClient {
         throw new Error('Missing SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY environment variables')
     }
 
-    cached = createClient(url, serviceKey, {
+    return createClient(url, serviceKey, {
         auth: {
             persistSession: false,
         },
     })
-
-    return cached
 }

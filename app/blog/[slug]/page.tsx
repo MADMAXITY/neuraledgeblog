@@ -11,10 +11,8 @@ import Toc from '@/components/Toc'
 import Footer from '@/components/Footer'
 import SimilarPosts from '@/components/SimilarPosts'
 
-export async function generateStaticParams() {
-    const slugs = await getAllSlugs()
-    return slugs.map((slug) => ({ slug }))
-}
+export const dynamic = 'force-dynamic'
+export const revalidate = 0
 
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
     const post = await readPostBySlug(params.slug)

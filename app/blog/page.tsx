@@ -9,6 +9,9 @@ export const metadata: Metadata = {
   alternates: { canonical: absoluteUrl('/blog') },
 }
 
+export const dynamic = 'force-dynamic'
+export const revalidate = 0
+
 export default async function BlogIndexPage() {
   const posts = await readAllPosts()
   return (
